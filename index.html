@@ -222,6 +222,7 @@ footer{background:var(--deep);color:var(--soft);text-align:center;padding:28px 1
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path id="micon" d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
 </button>
 <canvas id="fx" aria-hidden="true"></canvas>
+<audio id="song" src="song.wav" preload="auto" playsinline></audio>
 
 <script>
 {
@@ -245,30 +246,31 @@ const chords=[[48,52,55],[43,47,50],[43,47,50],[48,52,55],[48,52,55],[41,45,48],
 const ly=$('#lyrics');let k=0;
 ly.innerHTML=lines.map(c=>{const l=words.slice(k,k+c).map((w,j)=>`<span data-i="${k+j}">${w}</span>`).join(' ');k+=c;return l}).join('<br>');
 const spans=[...ly.querySelectorAll('span')];
-let ctx=null,master=null,timers=[],playing=false;
+/* the song is a real audio file, so phones in silent mode still play it */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const song=$('#song');
+const starts=[];{let b=0;for(const [,d] of notes){starts.push(.15+b*.5);b+=d}}
+let ctx=null,playing=false,lraf=0;
 const hz=m=>440*2**((m-69)/12);
-function tone(m,t,d,v,type){const o=ctx.createOscillator(),gn=ctx.createGain();o.type=type;o.frequency.value=hz(m);gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+.02);gn.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(gn).connect(master);o.start(t);o.stop(t+d+.05)}
-function stop(){timers.forEach(clearTimeout);timers=[];spans.forEach(s=>s.classList.remove('on'));if(master){master.gain.setTargetAtTime(0,ctx.currentTime,.05)}playing=false;setIcon()}
+function tone(m,t,d,v,type){if(!ctx)return;const o=ctx.createOscillator(),gn=ctx.createGain();o.type=type;o.frequency.value=hz(m);gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+.02);gn.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(gn).connect(ctx.destination);o.start(t);o.stop(t+d+.05)}
+function fxAudio(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume&&ctx.resume()}catch(e){}}
+function follow(){const t=song.currentTime;let i=-1;for(let j=0;j<starts.length;j++)if(t>=starts[j])i=j;spans.forEach(s=>s.classList.toggle('on',+s.dataset.i===i));if(playing)lraf=requestAnimationFrame(follow)}
+function stop(){song.pause();cancelAnimationFrame(lraf);spans.forEach(s=>s.classList.remove('on'));playing=false;setIcon()}
 function sing(){
-  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
-  ctx.resume&&ctx.resume();stop();
-  master=ctx.createGain();master.gain.value=.5;master.connect(ctx.destination);
-  const B=.5,t0=ctx.currentTime+.15;let beat=0;
-  notes.forEach(([m,d],i)=>{const t=t0+beat*B;tone(m,t,d*B+.35,.32,'triangle');tone(m+12,t,d*B*.6,.05,'sine');
-    timers.push(setTimeout(()=>{spans.forEach(s=>s.classList.toggle('on',+s.dataset.i===i))},(t-ctx.currentTime)*1000));beat+=d});
-  chords.forEach((c,b)=>{const t=t0+(1+b*3)*B;c.forEach(m=>tone(m,t,3*B,.06,'sine'))});
-  playing=true;setIcon();
-  timers.push(setTimeout(()=>{spans.forEach(s=>s.classList.remove('on'));playing=false;setIcon();burst(160)},(beat*B+.6)*1000));
-  burst(120);
+  song.currentTime=0;
+  const p=song.play();
+  playing=true;setIcon();lraf=requestAnimationFrame(follow);burst(120);
+  if(p&&p.catch)p.catch(()=>{playing=false;setIcon();gate.hidden=false});
 }
+song.addEventListener('ended',()=>{playing=false;setIcon();cancelAnimationFrame(lraf);spans.forEach(s=>s.classList.remove('on'));burst(160)});
 const mb=$('#music'),mi=$('#micon');
 function setIcon(){mb.setAttribute('aria-label',playing?'Stop the birthday song':'Play the birthday song');mi.setAttribute('d',playing?'M7 5h4v14H7zM14 5h4v14h-4z':'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z')}
 mb.addEventListener('click',()=>playing?stop():sing());
 $('#sing').addEventListener('click',sing);
 const gate=$('#gate');
-$('#open').addEventListener('click',()=>{gate.hidden=true;sing()});
+$('#open').addEventListener('click',()=>{gate.hidden=true;fxAudio();sing()});
 /* try to start right away; browsers usually wait for a tap, so the gate stays as the fallback */
-try{const c=new (window.AudioContext||window.webkitAudioContext)();if(c.state==='running'){ctx=c;gate.hidden=true;sing()}else{c.close&&c.close()}}catch(e){}
+{const p=song.play();if(p&&p.then)p.then(()=>{gate.hidden=true;song.pause();sing()}).catch(()=>{})}
 
 /* confetti */
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf=0;
@@ -280,7 +282,7 @@ function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<c
 const cd=$('#candles'),wm=$('#wishmsg');
 function light(){cd.innerHTML=[1,2,3,4,5].map(i=>`<button class="candle" aria-label="Blow out candle ${i}"><b></b><i></i></button>`).join('');wm.textContent=''}
 cd.addEventListener('click',e=>{const c=e.target.closest('.candle');if(!c||c.classList.contains('out'))return;c.classList.add('out');c.setAttribute('aria-label','Candle out');
-  if(ctx){tone(84,ctx.currentTime,.25,.05,'sine')}
+  fxAudio();if(ctx){tone(84,ctx.currentTime,.25,.05,'sine')}
   if(!cd.querySelector('.candle:not(.out)')){wm.textContent='Wish made. It is officially on its way, Shifu!';burst(200);if(ctx){[72,76,79,84].forEach((m,i)=>tone(m,ctx.currentTime+i*.12,.6,.12,'triangle'))}}});
 $('#relight').addEventListener('click',light);
 light();
