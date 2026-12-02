@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Shifu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mochiy+Pop+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, playful birthday party at a lantern-lit izakaya
+   IDEA a night festival street: paper lanterns, sakura, a wooden counter, a cake to blow out
+   PICTURE the real cherry-blossom photo as a polaroid beside chibi Shifu holding a cupcake
+   COLOUR indigo night ground, lantern red, paper cream, sakura pink, gold
+   TYPE Fredoka display + Nunito text, Mochiy Pop One for Japanese
+   LAYOUT laptop: title across the top, photo + chibi scene beneath; phone: stacked title, scene, buttons */
+:root{color-scheme:dark;--bg:#1b1d3a;--deep:#13142b;--ink:#fff4e6;--soft:#d9d3ea;--red:#e8414f;--pink:#f6a6b8;--gold:#f2b84b;--paper:#fffaf0;--navy:#2b2f4a;--wood:#7a4a2c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px)}
+p{margin:0}
+.jp{font-family:'Mochiy Pop One',sans-serif;color:var(--pink);letter-spacing:.15em}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.garland{position:absolute;left:0;right:0;top:0;height:150px;pointer-events:none}
+.hero{position:relative;padding-top:120px;background:radial-gradient(ellipse at 50% 70%,#2c2f5c 0,var(--bg) 65%);overflow:hidden}
+.title{text-align:center;display:grid;gap:6px;justify-items:center}
+.title h1{font-size:clamp(46px,8vw,96px);font-weight:700}
+.title .name{font-size:clamp(84px,17vw,190px);color:var(--red);text-shadow:6px 6px 0 var(--deep),0 0 40px rgba(232,65,79,.35)}
+.scene{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,3vw,40px);margin-top:28px;flex-wrap:wrap}
+.counter{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(#8a5634,#5e3820);border-top:4px solid #a86b43}
+.pola{background:var(--paper);padding:12px 12px 44px;border-radius:6px;box-shadow:0 18px 36px rgba(0,0,0,.45);position:relative;color:var(--navy)}
+.pola img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.pola figcaption{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:600 18px Fredoka,sans-serif}
+.pola .tape{position:absolute;left:50%;top:-14px;width:96px;height:28px;margin-left:-48px;background:rgba(246,166,184,.85);transform:rotate(-4deg)}
+.hero .pola{width:min(340px,78vw);transform:rotate(-3deg);margin-bottom:30px;z-index:2}
+.chibi{width:min(300px,64vw);z-index:3;margin-bottom:8px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4))}
+.bubble{position:absolute;z-index:4;background:var(--paper);color:var(--navy);border:3px solid var(--navy);border-radius:20px;padding:6px 16px;font:700 20px Fredoka,sans-serif;transform:rotate(-6deg)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px;position:relative;z-index:4}
+.btn{min-height:48px;padding:10px 24px;border-radius:999px;border:3px solid var(--deep);background:var(--red);color:#fff;font:700 18px Fredoka,sans-serif;box-shadow:4px 4px 0 var(--deep)}
+.btn.alt{background:var(--paper);color:var(--navy)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--deep)}
+
+.lyrics{margin:22px auto 0;max-width:760px;text-align:center;font:600 clamp(18px,2.6vw,24px)/1.7 Fredoka,sans-serif;color:var(--soft);position:relative;z-index:4}
+.lyrics span{transition:color .15s,transform .15s;display:inline-block}
+.lyrics span.on{color:var(--gold);transform:translateY(-3px) scale(1.08)}
+
+.gallery{background:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.5vw,32px);margin-top:32px}
+.grid .pola:nth-child(odd){transform:rotate(-2.5deg)}
+.grid .pola:nth-child(even){transform:rotate(2.5deg);margin-top:24px}
+.intro{color:var(--soft);margin-top:10px;max-width:60ch}
+
+.wish{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.cake{position:relative;width:min(360px,86vw);margin:0 auto;padding-top:90px}
+.candles{position:absolute;top:0;left:12%;right:12%;display:flex;justify-content:space-between}
+.candle{width:44px;height:96px;border:0;background:none;padding:0;position:relative}
+.candle i{position:absolute;bottom:0;left:15px;width:14px;height:58px;border-radius:4px;background:repeating-linear-gradient(-45deg,var(--paper) 0 7px,var(--pink) 7px 14px)}
+.candle b{position:absolute;bottom:58px;left:13px;width:18px;height:28px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff6c2 0 25%,var(--gold) 55%,#ff7a3d 100%);animation:flick .5s infinite alternate;box-shadow:0 0 22px 6px rgba(242,184,75,.45)}
+.candle.out b{display:none}
+.candle.out::after{content:"";position:absolute;bottom:60px;left:16px;width:12px;height:12px;border-radius:50%;background:rgba(220,220,235,.5);animation:smoke 1.2s forwards}
+@keyframes flick{to{transform:scale(.9,1.08) rotate(3deg)}}
+@keyframes smoke{to{transform:translateY(-40px) scale(2.4);opacity:0}}
+.tier{border-radius:18px;border:4px solid var(--deep);position:relative}
+.t1{height:86px;margin:0 9%;background:var(--paper)}
+.t1::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:var(--pink);border-radius:14px 14px 40% 40%}
+.t2{height:110px;margin-top:-4px;background:var(--red)}
+.t2::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:var(--paper);border-radius:14px 14px 50% 50%}
+.t2 span{position:absolute;inset:auto 0 22px;text-align:center;font:700 26px Fredoka,sans-serif;color:var(--paper)}
+.plate{height:18px;margin:-4px -6% 0;background:#c9cdd6;border-radius:0 0 50% 50%;border:4px solid var(--deep)}
+.wishmsg{min-height:1.6em;font:700 22px Fredoka,sans-serif;color:var(--gold);margin-top:14px}
+
+.letter{background:var(--paper);color:var(--navy)}
+.card{max-width:760px;margin:0 auto;display:grid;gap:18px;font-size:18px}
+.card h2{color:var(--red)}
+.card .sign{font:700 22px Fredoka,sans-serif;color:var(--red)}
+footer{background:var(--deep);color:var(--soft);text-align:center;padding:28px 16px;font-size:15px}
+
+.petal{position:fixed;top:-30px;width:14px;height:12px;background:var(--pink);border-radius:80% 0 80% 0;opacity:.85;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(80px,110vh) rotate(540deg)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.music{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;border:3px solid var(--deep);background:var(--gold);color:var(--deep);box-shadow:3px 3px 0 var(--deep);display:grid;place-items:center}
+.gate{position:fixed;inset:0;z-index:50;background:rgba(19,20,43,.94);display:grid;place-items:center;padding:24px;text-align:center}
+.gate[hidden]{display:none}
+.gate .in{display:grid;gap:18px;justify-items:center;max-width:460px}
+.gate h2{font-size:clamp(30px,6vw,44px)}
+.gate p{color:var(--soft)}
+.lantern{width:120px;animation:sway 2.4s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wish{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{padding-top:96px}.bubble{display:none}.grid .pola:nth-child(even){margin-top:0}.pola figcaption{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.petal,.lantern,.candle b{animation:none}.petal{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="in">
+    <svg class="lantern" viewBox="0 0 110 230" aria-hidden="true"><use href="#lan"></use></svg>
+    <h2 id="gateTitle">A little surprise for Shifu</h2>
+    <p>Turn your sound on, then open it.</p>
+    <button class="btn" id="open">Open the surprise</button>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="lan" viewBox="0 0 110 230">
+      <line x1="55" y1="0" x2="55" y2="40" stroke="#c9b48f" stroke-width="3"/>
+      <rect x="30" y="38" width="50" height="14" rx="4" fill="#13142b"/>
+      <rect x="8" y="50" width="94" height="140" rx="40" fill="#fff4dc"/>
+      <rect x="8" y="50" width="94" height="140" rx="40" fill="#f2b84b" opacity=".18"/>
+      <g stroke="#e7d3ad" stroke-width="2"><line x1="14" y1="78" x2="96" y2="78"/><line x1="10" y1="102" x2="100" y2="102"/><line x1="10" y1="140" x2="100" y2="140"/><line x1="14" y1="164" x2="96" y2="164"/></g>
+      <circle cx="55" cy="120" r="24" fill="none" stroke="#e8414f" stroke-width="5"/>
+      <g fill="#e8414f" transform="translate(55 120)"><ellipse cx="0" cy="-9" rx="6" ry="9"/><ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(288)"/></g>
+      <rect x="30" y="188" width="50" height="14" rx="4" fill="#13142b"/>
+      <line x1="55" y1="202" x2="55" y2="226" stroke="#e8414f" stroke-width="3"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero band">
+  <svg class="garland" id="garland" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="title">
+      <p class="jp">お誕生日おめでとう</p>
+      <h1>Happy Birthday,</h1>
+      <h1 class="name">Shifu!</h1>
+    </div>
+    <div class="scene">
+      <div class="counter" aria-hidden="true"></div>
+      <figure class="pola" style="margin:0">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="img/blossom.jpg" alt="Shifu in a navy yukata under cherry blossoms and a paper lantern">
+        <figcaption>The birthday boy</figcaption>
+      </figure>
+      <div style="position:relative">
+        <p class="bubble" style="left:-10px;top:10px">Party time!</p>
+        <svg class="chibi" role="img" aria-label="Chibi Shifu in his yukata holding a birthday cupcake" viewBox="0 0 400 440">
+          <defs><clipPath id="robe"><path d="M165 245 Q200 255 235 245 L285 395 Q200 412 115 395 Z"/></clipPath></defs>
+          <rect x="150" y="402" width="38" height="12" rx="5" fill="#8A5A3B"/><rect x="212" y="402" width="38" height="12" rx="5" fill="#8A5A3B"/>
+          <path d="M165 245 Q200 255 235 245 L285 395 Q200 412 115 395 Z" fill="#2E3458"/>
+          <g clip-path="url(#robe)" stroke="#E9A23B" stroke-width="2.5" stroke-dasharray="3 5" stroke-linecap="round"><line x1="60" y1="260" x2="260" y2="460"/><line x1="140" y1="230" x2="340" y2="430"/><line x1="340" y1="260" x2="140" y2="460"/><line x1="260" y1="230" x2="60" y2="430"/></g>
+          <g clip-path="url(#robe)" stroke="#5A6296" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"><path d="M125 300 Q150 280 170 300"/><path d="M220 370 Q245 350 270 372"/><path d="M150 385 Q170 368 190 384"/></g>
+          <path d="M168 255 Q125 275 120 335 Q140 365 172 372 L178 350 L160 300 Z" fill="#3A4170"/><path d="M232 255 Q275 275 280 335 Q260 365 228 372 L222 350 L240 300 Z" fill="#3A4170"/>
+          <path d="M186 248 L200 278 L214 248 Z" fill="#EDEDED"/><path d="M174 246 L200 300 L226 246" stroke="#1F2340" stroke-width="7" fill="none" stroke-linejoin="round"/>
+          <rect x="137" y="316" width="126" height="30" rx="6" fill="#B3263A"/><rect x="137" y="327" width="126" height="5" fill="#8E1C2D"/>
+          <path d="M178 362 L222 362 L215 396 L185 396 Z" fill="#F5B6C4"/><path d="M174 364 Q176 340 200 337 Q224 340 226 364 Q200 370 174 364 Z" fill="#FFF7F0"/>
+          <circle cx="200" cy="333" r="6" fill="#D7263D"/><rect x="197" y="306" width="6" height="24" rx="2" fill="#E9A23B"/><ellipse cx="200" cy="298" rx="5" ry="8" fill="#FFC93C"/>
+          <circle cx="176" cy="378" r="12" fill="#E8BB93"/><circle cx="224" cy="378" r="12" fill="#E8BB93"/><rect x="228" y="362" width="10" height="16" rx="3" fill="#C9CDD6"/>
+          <circle cx="92" cy="162" r="17" fill="#E8BB93"/><circle cx="308" cy="162" r="17" fill="#E8BB93"/><circle cx="200" cy="150" r="110" fill="#E8BB93"/>
+          <path d="M88 156 Q80 46 200 36 Q320 46 312 156 Q302 112 272 96 Q252 122 206 112 Q170 128 138 104 Q108 120 88 156 Z" fill="#1E1E24"/>
+          <g transform="translate(278 84)" fill="#F7A8B8"><circle cx="0" cy="-9" r="8"/><circle cx="8.6" cy="-2.8" r="8"/><circle cx="5.3" cy="7.3" r="8"/><circle cx="-5.3" cy="7.3" r="8"/><circle cx="-8.6" cy="-2.8" r="8"/><circle r="4.5" fill="#E9A23B"/></g>
+          <path d="M140 134 Q158 126 176 132" stroke="#1E1E24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M224 132 Q242 126 260 134" stroke="#1E1E24" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="158" cy="168" rx="15" ry="19" fill="#2A2A33"/><ellipse cx="242" cy="168" rx="15" ry="19" fill="#2A2A33"/>
+          <circle cx="163" cy="160" r="5.5" fill="#fff"/><circle cx="247" cy="160" r="5.5" fill="#fff"/><circle cx="154" cy="175" r="2.5" fill="#fff"/><circle cx="238" cy="175" r="2.5" fill="#fff"/>
+          <ellipse cx="134" cy="198" rx="17" ry="9" fill="#F59AA8" opacity=".75"/><ellipse cx="266" cy="198" rx="17" ry="9" fill="#F59AA8" opacity=".75"/>
+          <path d="M186 200 Q200 214 214 200" stroke="#7A3B2E" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <p class="lyrics" id="lyrics" aria-live="off"></p>
+    <div class="actions">
+      <button class="btn" id="sing">Sing it again</button>
+      <a class="btn alt" href="#wish" style="text-decoration:none;display:inline-flex;align-items:center">Make a wish</a>
+    </div>
+  </div>
+</header>
+
+<section class="gallery band">
+  <div class="wrap">
+    <h2>Shifu, in four looks</h2>
+    <p class="intro">Same yukata, four moods. Every one of them a main-character moment.</p>
+    <div class="grid">
+      <figure class="pola" style="margin:0"><img src="img/blossom.jpg" alt="Shifu under cherry blossoms" loading="lazy"><figcaption>Sakura season</figcaption></figure>
+      <figure class="pola" style="margin:0"><img src="img/paintings.jpg" alt="Shifu seated beneath Japanese flower paintings" loading="lazy"><figcaption>Main character</figcaption></figure>
+      <figure class="pola" style="margin:0"><img src="img/bamboo.jpg" alt="Shifu leaning on a wooden rail beside bamboo" loading="lazy"><figcaption>Lantern nights</figcaption></figure>
+      <figure class="pola" style="margin:0"><img src="img/mural.jpg" alt="Shifu in front of a colourful Osaka street mural" loading="lazy"><figcaption>Street-food king</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="wish">
+  <div class="wrap wish">
+    <div>
+      <h2>Make a wish, Shifu</h2>
+      <p class="intro">Close your eyes, think of something big, then tap each candle to blow it out.</p>
+      <p class="wishmsg" id="wishmsg" aria-live="polite"></p>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="btn alt" id="relight">Light the candles again</button>
+      </div>
+    </div>
+    <div class="cake">
+      <div class="candles" id="candles"></div>
+      <div class="tier t1"></div>
+      <div class="tier t2"><span>Shifu</span></div>
+      <div class="plate"></div>
+    </div>
+  </div>
+</section>
+
+<section class="letter band">
+  <div class="card">
+    <p class="jp" style="color:var(--red)">お誕生日おめでとう</p>
+    <h2>Dear Shifu,</h2>
+    <p>Happy birthday! Here's to another year of good food, great company and the kind of photos that make everyone else's feed look plain.</p>
+    <p>May this year bring you calm days, big wins and plenty of nights out under the lanterns. You make every gathering warmer just by showing up.</p>
+    <p>Eat the cake, make the wish, and enjoy every bit of today. You deserve it.</p>
+    <p class="sign">With love, from all of us</p>
+  </div>
+</section>
+
+<footer>Made with love for Shifu's birthday · 2026</footer>
+
+<button class="music" id="music" aria-label="Pause the birthday song">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path id="micon" d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
+</button>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* lantern garland across the hero */
+const g=$('#garland');
+const drawG=()=>{const W=g.clientWidth,n=Math.max(4,Math.round(W/150));let h=`<path d="M0 10 Q${W/2} 70 ${W} 10" stroke="#c9b48f" stroke-width="2" fill="none"/>`;
+for(let i=0;i<n;i++){const x=(i+.5)*W/n,t=x/W,y=10+(1-(2*t-1)**2)*30;h+=`<use href="#lan" x="${x-28}" y="${y-4}" width="56" height="117"/>`}g.innerHTML=h};
+const gro=new ResizeObserver(drawG);gro.observe(g);
+
+/* falling petals */
+if(!reduce){for(let i=0;i<14;i++){const p=document.createElement('span');p.className='petal';p.style.left=(Math.random()*100)+'vw';p.style.animationDuration=(8+Math.random()*8)+'s';p.style.animationDelay=(-Math.random()*14)+'s';p.style.transform=`scale(${.6+Math.random()*.7})`;document.body.appendChild(p)}}
+
+/* the song: Happy Birthday (traditional), synthesized */
+const words=['Hap-','py','birth-','day','to','you,','Hap-','py','birth-','day','to','you,','Hap-','py','birth-','day','dear','Shi-','fu,','Hap-','py','birth-','day','to','you!'];
+const lines=[6,6,7,6];
+const notes=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
+const chords=[[48,52,55],[43,47,50],[43,47,50],[48,52,55],[48,52,55],[41,45,48],[48,52,55],[43,47,53],[48,52,55]];
+const ly=$('#lyrics');let k=0;
+ly.innerHTML=lines.map(c=>{const l=words.slice(k,k+c).map((w,j)=>`<span data-i="${k+j}">${w}</span>`).join(' ');k+=c;return l}).join('<br>');
+const spans=[...ly.querySelectorAll('span')];
+let ctx=null,master=null,timers=[],playing=false;
+const hz=m=>440*2**((m-69)/12);
+function tone(m,t,d,v,type){const o=ctx.createOscillator(),gn=ctx.createGain();o.type=type;o.frequency.value=hz(m);gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+.02);gn.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(gn).connect(master);o.start(t);o.stop(t+d+.05)}
+function stop(){timers.forEach(clearTimeout);timers=[];spans.forEach(s=>s.classList.remove('on'));if(master){master.gain.setTargetAtTime(0,ctx.currentTime,.05)}playing=false;setIcon()}
+function sing(){
+  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+  ctx.resume&&ctx.resume();stop();
+  master=ctx.createGain();master.gain.value=.5;master.connect(ctx.destination);
+  const B=.5,t0=ctx.currentTime+.15;let beat=0;
+  notes.forEach(([m,d],i)=>{const t=t0+beat*B;tone(m,t,d*B+.35,.32,'triangle');tone(m+12,t,d*B*.6,.05,'sine');
+    timers.push(setTimeout(()=>{spans.forEach(s=>s.classList.toggle('on',+s.dataset.i===i))},(t-ctx.currentTime)*1000));beat+=d});
+  chords.forEach((c,b)=>{const t=t0+(1+b*3)*B;c.forEach(m=>tone(m,t,3*B,.06,'sine'))});
+  playing=true;setIcon();
+  timers.push(setTimeout(()=>{spans.forEach(s=>s.classList.remove('on'));playing=false;setIcon();burst(160)},(beat*B+.6)*1000));
+  burst(120);
+}
+const mb=$('#music'),mi=$('#micon');
+function setIcon(){mb.setAttribute('aria-label',playing?'Stop the birthday song':'Play the birthday song');mi.setAttribute('d',playing?'M7 5h4v14H7zM14 5h4v14h-4z':'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z')}
+mb.addEventListener('click',()=>playing?stop():sing());
+$('#sing').addEventListener('click',sing);
+const gate=$('#gate');
+$('#open').addEventListener('click',()=>{gate.hidden=true;sing()});
+/* try to start right away; browsers usually wait for a tap, so the gate stays as the fallback */
+try{const c=new (window.AudioContext||window.webkitAudioContext)();if(c.state==='running'){ctx=c;gate.hidden=true;sing()}else{c.close&&c.close()}}catch(e){}
+
+/* confetti */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+const cols=['#e8414f','#f6a6b8','#f2b84b','#fff4e6','#7f8cff'];
+function burst(n){if(reduce)return;cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,c:cols[i%cols.length]});if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<cv.height+20);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);cx.restore()}raf=parts.length?requestAnimationFrame(tick):0}
+
+/* cake candles */
+const cd=$('#candles'),wm=$('#wishmsg');
+function light(){cd.innerHTML=[1,2,3,4,5].map(i=>`<button class="candle" aria-label="Blow out candle ${i}"><b></b><i></i></button>`).join('');wm.textContent=''}
+cd.addEventListener('click',e=>{const c=e.target.closest('.candle');if(!c||c.classList.contains('out'))return;c.classList.add('out');c.setAttribute('aria-label','Candle out');
+  if(ctx){tone(84,ctx.currentTime,.25,.05,'sine')}
+  if(!cd.querySelector('.candle:not(.out)')){wm.textContent='Wish made. It is officially on its way, Shifu!';burst(200);if(ctx){[72,76,79,84].forEach((m,i)=>tone(m,ctx.currentTime+i*.12,.6,.12,'triangle'))}}});
+$('#relight').addEventListener('click',light);
+light();
+}
+</script>
+</body>
+</html>
